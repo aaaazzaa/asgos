@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AsgOS | Criação de Sites Profissionais</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Sites profissionais, rápidos e bonitos para salões de beleza, clínicas, estúdios e negócios locais. Feitos para transformar visita em contato.">
+  <meta name="theme-color" content="#0D0D0D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AsgOS | Criação de Sites Profissionais">
+  <meta property="og:description" content="Sites profissionais, rápidos e bonitos para salões de beleza, clínicas, estúdios e negócios locais. Feitos para transformar visita em contato.">
+  <meta property="og:site_name" content="AsgOS">
+
+  <!-- Favicon: marca geométrica simples (módulo "A" da AsgOS) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M20 44 L32 18 L44 44' fill='none' stroke='%230D0D0D' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25.5 35 H38.5' stroke='%230D0D0D' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fontes: Bebas Neue (display condensada) + Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "AsgOS",
+    "description": "Criação de sites profissionais para salões de beleza, clínicas, estúdios e negócios locais.",
+    "serviceType": "Desenvolvimento de sites profissionais",
+    "areaServed": "Brasil",
+    "priceRange": "R$ 900 - R$ 1.500",
+    "email": "contato@asgos.com.br",
+    "url": "https://asgos.com.br",
+    "telephone": "+55 31 97510-6361",
+    "sameAs": ["https://www.instagram.com/agenciasgos/"]
+  }
+  </script>
+
+  <style>
+    /* ============ TOKENS ============ */
+    :root {
+      --bg:        #0D0D0D;
+      --bg-1:      #101010;
+      --bg-2:      #171717;
+      --bg-3:      #1A1A1A;
+      --txt:       #FFFFFF;
+      --txt-82:    rgba(255, 255, 255, 0.82);
+      --txt-72:    rgba(255, 255, 255, 0.72);
+      --txt-55:    rgba(255, 255, 255, 0.55);
+      --txt-45:    rgba(255, 255, 255, 0.45);
+      --line:      rgba(255, 255, 255, 0.12);
+      --line-2:    rgba(255, 255, 255, 0.18);
+      --brand:        #2563EB;
+      --brand-bright: #5B8DFF;
+      --brand-deep:   #1D4ED8;
+      --brand-glow:   rgba(37, 99, 235, 0.45);
+      --brand-soft:   rgba(37, 99, 235, 0.10);
+      --ok:   #34D399;
+      --bad:  #F87171;
+      --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+      --font-body:    "Inter", system-ui, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --r-chip:  6px;
+      --r-btn:   12px;
+      --r-card:  20px;
+      --r-poster: 26px;
+      --r-pill:  50px;
+      --pad-x: clamp(16px, 4vw, 48px);
+      --nav-h: 60px;
+    }
+
+    /* ============ RESET / BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--txt-82);
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--txt); line-height: 1.05; letter-spacing: 0.02em; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding-inline: var(--pad-x); }
+    section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+
+    /* barra de progresso de leitura (fixa no topo) */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--brand-deep), var(--brand), var(--brand-bright));
+      box-shadow: 0 0 12px var(--brand-glow);
+      will-change: width;
+    }
+
+    /* ============ NAV (único glass da página) ============ */
+    .nav {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 50; width: min(100% - 40px, 1080px);
+      display: flex; align-items: center; justify-content: space-between;
+      height: var(--nav-h); padding: 0 14px 0 20px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.55);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      transition: background 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .nav.scrolled {
+      background: rgba(13, 13, 13, 0.88);
+      border-color: var(--line-2);
+      box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.06em;
+      color: var(--txt); display: flex; align-items: baseline; gap: 6px; line-height: 1;
+    }
+    .nav-logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 10px var(--brand-glow); align-self: center; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; color: var(--txt-72);
+      letter-spacing: 0.02em; position: relative; padding: 6px 0;
+      transition: color 0.3s var(--ease);
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%;
+      background: var(--brand); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .nav-links a:hover { color: var(--txt); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-toggle {
+      display: none; background: none; border: 1px solid var(--line); border-radius: var(--r-pill);
+      width: 44px; height: 44px; cursor: pointer; position: relative; z-index: 55;
+    }
+    .nav-toggle span {
+      position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; background: var(--txt);
+      transform: translate(-50%, -50%); transition: all 0.35s var(--ease);
+    }
+    .nav-toggle span:nth-child(1) { margin-top: -6px; }
+    .nav-toggle span:nth-child(3) { margin-top: 6px; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { margin-top: 0; transform: translate(-50%, -50%) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { margin-top: 0; transform: translate(-50%, -50%) rotate(-45deg); }
+    .nav-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(13, 13, 13, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(var(--nav-h) + 28px) 24px 28px;
+      flex-direction: column; gap: 4px;
+      border-radius: 0 0 24px 24px;
+    }
+    .nav-menu.open { display: flex; }
+    .nav-menu a {
+      padding: 14px 4px; font-family: var(--font-display); font-size: 1.6rem;
+      letter-spacing: 0.04em; color: var(--txt-82); border-bottom: 1px solid var(--line);
+      transition: color 0.3s var(--ease);
+    }
+    .nav-menu a:hover { color: var(--brand-bright); }
+    .nav-menu .nav-menu-cta { border-bottom: none; margin-top: 14px; }
+
+    /* ============ BOTÕES ============ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em;
+      padding: 0 26px; height: 48px; border-radius: var(--r-btn);
+      cursor: pointer; white-space: nowrap; line-height: 1;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { height: 40px; padding: 0 20px; font-size: 1rem; }
+
+    .btn-primary {
+      position: relative; overflow: hidden;
+      background: #FFFFFF; color: #0D0D0D;
+      box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.7);
+      isolation: isolate;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 26px 55px -18px rgba(37, 99, 235, 0.35); }
+    .btn-primary::before {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0; z-index: -1;
+      background: linear-gradient(105deg, transparent 0%, rgba(37, 99, 235, 0.30) 45%, transparent 90%);
+      transform: translateX(-140%) skewX(-18deg);
+      animation: sheen 6s var(--ease) infinite;
+    }
+    @keyframes sheen {
+      0%   { transform: translateX(-140%) skewX(-18deg); }
+      55%  { transform: translateX(320%) skewX(-18deg); }
+      100% { transform: translateX(320%) skewX(-18deg); }
+    }
+    .btn-primary.slow::before { animation-duration: 9s; }
+
+    .btn-ghost {
+      background: transparent; color: var(--txt-82);
+      border: 1px solid var(--line-2);
+    }
+    .btn-ghost:hover { color: var(--txt); border-color: rgba(255, 255, 255, 0.4); transform: translateY(-2px); }
+
+    /* chip / pill pequeno */
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--txt-55); border: 1px solid var(--line); border-radius: var(--r-pill);
+      padding: 7px 14px; background: rgba(255, 255, 255, 0.03);
+    }
+    .chip .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px var(--brand-glow); }
+
+    /* eyebrow (label de seção, uso controlado) */
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--brand-bright);
+      margin-bottom: 1.2rem;
+    }
+    .section-head h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 18ch; }
+    .section-head p { color: var(--txt-55); max-width: 52ch; margin-top: 1rem; }
+
+    /* ============ REVEAL (fade + translateY) ============ */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: var(--d, 0s); will-change: opacity, transform; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative; min-height: 100svh; display: flex; align-items: center;
+      padding: clamp(88px, 10vh, 120px) 0 64px; overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr;
+      gap: clamp(2rem, 5vw, 4.5rem); align-items: center; width: 100%;
+    }
+    .hero-eyebrow { margin-bottom: 1.6rem; }
+    .hero h1 {
+      font-size: clamp(3rem, 7.2vw, 6.5rem);
+      line-height: 0.98; letter-spacing: 0.01em; max-width: 10ch;
+      margin-bottom: 1.6rem;
+    }
+    
+    .hero-sub { color: var(--txt-72); max-width: 44ch; margin-bottom: 2.2rem; font-size: 1.05em; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    /* partículas discretas no hero */
+    .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .particles span {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25); opacity: 0;
+      animation: drift 12s ease-in-out infinite;
+    }
+    .particles span:nth-child(1) { left: 8%;  top: 22%; animation-delay: 0s;  }
+    .particles span:nth-child(2) { left: 16%; top: 68%; width: 3px; height: 3px; animation-delay: 1.6s; }
+    .particles span:nth-child(3) { left: 30%; top: 14%; width: 3px; height: 3px; animation-delay: 3.2s; }
+    .particles span:nth-child(4) { left: 42%; top: 78%; animation-delay: 0.8s; }
+    .particles span:nth-child(5) { left: 55%; top: 30%; width: 3px; height: 3px; animation-delay: 4.4s; }
+    .particles span:nth-child(6) { left: 64%; top: 82%; animation-delay: 2.4s; }
+    .particles span:nth-child(7) { left: 76%; top: 18%; width: 3px; height: 3px; animation-delay: 5.6s; }
+    .particles span:nth-child(8) { left: 84%; top: 60%; animation-delay: 0.4s; }
+    .particles span:nth-child(9) { left: 90%; top: 36%; animation-delay: 6.8s; }
+    @keyframes drift {
+      0%   { opacity: 0; transform: translateY(8px); }
+      25%  { opacity: 0.7; }
+      60%  { opacity: 0.35; }
+      100% { opacity: 0; transform: translateY(-26px); }
+    }
+
+    /* cartaz (poster) de destaque: card sólido na cor de marca */
+    .poster {
+      position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: 72svh;
+      border-radius: var(--r-poster); background: var(--brand);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(22px, 3vw, 34px);
+      overflow: hidden; isolation: isolate;
+      box-shadow:
+        0 48px 100px -34px var(--brand-glow),
+        0 24px 48px -20px rgba(0, 0, 0, 0.65);
+      animation: float 7s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    /* reflexo de luz (inset highlight) no topo */
+    .poster::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.02) 34%);
+      pointer-events: none;
+    }
+    .poster .chip { border-color: rgba(255, 255, 255, 0.28); color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.10); }
+    .poster .poster-word {
+      font-family: var(--font-display); font-size: clamp(4.5rem, 9vw, 8rem);
+      line-height: 0.9; color: #FFFFFF; letter-spacing: 0.02em;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+    }
+    .poster .poster-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .poster .poster-foot p { color: rgba(255, 255, 255, 0.85); font-size: 0.95em; max-width: 24ch; }
+    .poster .poster-ok {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid; place-items: center; color: #FFFFFF;
+    }
+
+    /* ============ ESTATÍSTICAS + TECNOLOGIAS ============ */
+    .stats { background: var(--bg-1); border-block: 1px solid var(--line); padding-block: clamp(2.25rem, 4vw, 3.5rem); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: clamp(1rem, 2vw, 1.75rem);
+    }
+    .stat .stat-num {
+      font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 4.6rem);
+      line-height: 1; color: var(--txt); letter-spacing: 0.02em;
+    }
+    .stat .stat-num .suffix { color: var(--brand-bright); filter: drop-shadow(0 0 10px var(--brand-glow)); }
+    .stat .stat-label { margin-top: 0.5rem; color: var(--txt-55); font-size: 0.92rem; }
+    .logos-label { margin-top: clamp(1.5rem, 2.5vw, 2.25rem); color: var(--txt-45); font-size: 0.85rem; }
+    .logos {
+      margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center;
+      gap: clamp(18px, 3vw, 36px);
+    }
+    .logos img { width: 26px; height: 26px; opacity: 0.45; transition: opacity 0.3s var(--ease); }
+    .logos img:hover { opacity: 0.9; }
+
+    /* ============ SERVIÇOS ============ */
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 2.5vw, 2rem); margin-top: 3rem; }
+    .service {
+      background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--r-card);
+      padding: clamp(1.5rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: 1rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), background 0.45s var(--ease);
+    }
+    .service:hover { transform: translateY(-4px); border-color: var(--line-2); background: var(--bg-2); }
+    .service .svc-chip {
+      align-self: flex-start; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--txt-55); border: 1px solid var(--line); border-radius: var(--r-chip);
+      padding: 6px 10px;
+    }
+    .service h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: 0.02em; }
+    .service .svc-desc { color: var(--txt-55); font-size: 0.96rem; max-width: 40ch; }
+    .service ul { display: grid; gap: 8px; margin-top: auto; }
+    .service li { display: flex; align-items: center; gap: 10px; color: var(--txt-72); font-size: 0.92rem; }
+    .service li .li-ok { color: var(--ok); flex-shrink: 0; }
+    .service .svc-price { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .service .svc-price strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; letter-spacing: 0.03em; color: var(--txt); }
+    .service .svc-price span { color: var(--txt-45); font-size: 0.8rem; }
+
+    .service--featured {
+      background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.18), 0 30px 80px -30px var(--brand-glow);
+    }
+    .service--featured::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--brand-deep), var(--brand-bright));
+    }
+    .service--featured .svc-chip { color: var(--brand-bright); border-color: rgba(37, 99, 235, 0.5); background: var(--brand-soft); }
+    .service--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; }
+    .service--wide h3 { flex: 0 0 auto; }
+    .service--wide .svc-desc { flex: 1 1 220px; margin: 0; }
+
+    /* ============ COMPARAÇÃO ============ */
+    .compare { background: var(--bg-1); border-block: 1px solid var(--line); }
+    .compare-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.2rem, 2.5vw, 2rem); margin-top: 3rem; }
+    .compare-card { border-radius: var(--r-card); padding: clamp(1.5rem, 3vw, 2.4rem); }
+    .compare-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.6rem; }
+    .compare-head h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+    .compare-card ul { display: grid; gap: 14px; }
+    .compare-card li { display: flex; align-items: flex-start; gap: 12px; color: var(--txt-72); font-size: 0.96rem; }
+    .compare-card li .li-mark { flex-shrink: 0; margin-top: 1px; }
+    .compare--good {
+      background: linear-gradient(180deg, var(--brand-soft), transparent 60%), var(--bg-2);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+    }
+    .compare--good .compare-head h3 { color: var(--txt); }
+    .compare--good .li-mark { color: var(--ok); }
+    .compare--bad {
+      background: var(--bg-1); border: 1px solid var(--line); opacity: 0.85;
+    }
+    .compare--bad .compare-head h3 { color: var(--txt-45); }
+    .compare--bad li { color: var(--txt-45); }
+    .compare--bad .li-mark { color: var(--bad); opacity: 0.7; }
+
+    /* ============ DEPOIMENTOS ============ */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 2.5vw, 2rem); margin-top: 3rem; }
+    .testi {
+      background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--r-card);
+      padding: clamp(1.4rem, 2.5vw, 2rem); display: flex; flex-direction: column; gap: 1.2rem;
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+    .testi:hover { transform: translateY(-4px); border-color: var(--line-2); }
+    .testi blockquote { color: var(--txt-82); font-size: 1rem; line-height: 1.6; flex: 1; }
+    .testi blockquote::before { content: "\201C"; display: block; font-family: var(--font-display); font-size: 2.4rem; color: var(--brand); line-height: 0.5; margin-bottom: 0.9rem; }
+    .testi .testi-who { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .testi .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); }
+    .testi .testi-name { font-size: 0.92rem; font-weight: 600; color: var(--txt); }
+    .testi .testi-role { font-size: 0.8rem; color: var(--txt-45); }
+    .testi--featured { border-color: rgba(37, 99, 235, 0.35); box-shadow: 0 24px 60px -30px var(--brand-glow); }
+
+    /* ============ PROCESSO / TIMELINE ============ */
+    .timeline { position: relative; margin-top: 3rem; display: grid; gap: clamp(1.4rem, 2.5vw, 2rem); padding-left: 0; }
+    .timeline::before {
+      content: ""; position: absolute; left: 19px; top: 10px; bottom: 10px; width: 2px;
+      background:
+        linear-gradient(var(--brand) 0 0) top left / 100% var(--fill, 0%) no-repeat,
+        rgba(255, 255, 255, 0.12);
+      transition: background-size 0.7s var(--ease);
+    }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; }
+    .timeline-item .tl-dot {
+      width: 16px; height: 16px; border-radius: 50%; margin-top: 6px;
+      background: #202020; border: 2px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .timeline-item.lit .tl-dot {
+      background: var(--brand); border-color: var(--brand-bright);
+      box-shadow: 0 0 0 5px var(--brand-soft), 0 0 22px var(--brand-glow);
+    }
+    .timeline-item .tl-card {
+      background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--r-card);
+      padding: clamp(1.2rem, 2.2vw, 1.6rem);
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+    .timeline-item.lit .tl-card { border-color: rgba(37, 99, 235, 0.4); transform: translateY(-2px); }
+    .timeline-item h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); letter-spacing: 0.02em; }
+    .timeline-item p { color: var(--txt-55); font-size: 0.94rem; max-width: 56ch; margin-top: 0.4rem; }
+
+    /* ============ FAQ ============ */
+    .faq { max-width: 760px; }
+    .faq-list { margin-top: 2.6rem; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer; text-align: left;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 1.3rem 4px; font-family: var(--font-body); font-weight: 500;
+      font-size: 1.02rem; color: var(--txt); transition: color 0.3s var(--ease);
+    }
+    .faq-q:hover { color: var(--brand-bright); }
+    .faq-q .faq-icon {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid var(--line-2); display: grid; place-items: center;
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .faq-q .faq-icon svg { transition: transform 0.4s var(--ease); }
+    .faq-item.open .faq-icon svg { transform: rotate(45deg); }
+    .faq-item.open .faq-icon { border-color: rgba(37, 99, 235, 0.5); color: var(--brand-bright); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s var(--ease);
+    }
+    .faq-a p { color: var(--txt-55); padding: 0 4px 1.3rem; max-width: 62ch; font-size: 0.95rem; }
+
+    /* ============ CTA FINAL ============ */
+    .final-cta { position: relative; overflow: hidden; text-align: center; background: var(--bg-1); border-block: 1px solid var(--line); }
+    .final-cta::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(600px 260px at 50% 0%, var(--brand-soft), transparent 70%);
+    }
+    .final-cta .inner { position: relative; display: grid; gap: 1.4rem; justify-items: center; }
+    .final-cta h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); max-width: 16ch; }
+    .final-cta p { color: var(--txt-55); max-width: 46ch; }
+    .final-cta .ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 0.6rem; }
+    .final-cta .whats-note { color: var(--txt-45); font-size: 0.85rem; }
+
+    /* ============ FOOTER ============ */
+    footer { border-top: 1px solid var(--line); padding: clamp(3rem, 5vw, 4.5rem) 0 2.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+    .footer-brand p { color: var(--txt-45); font-size: 0.92rem; max-width: 30ch; margin-top: 0.8rem; }
+    .footer-col h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--txt-72); margin-bottom: 1rem; }
+    .footer-col a { display: block; color: var(--txt-45); font-size: 0.92rem; padding: 5px 0; transition: color 0.3s var(--ease); }
+    .footer-col a:hover { color: var(--txt); }
+    .footer-bottom { margin-top: 2.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { color: var(--txt-45); font-size: 0.82rem; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: var(--r-pill); border: 1px solid var(--line);
+      display: grid; place-items: center; transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .footer-social a:hover { border-color: var(--line-2); transform: translateY(-2px); }
+    .footer-social img { width: 16px; height: 16px; }
+
+    /* ============ RESPONSIVIDADE (reflow de grid) ============ */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .poster { max-width: 460px; max-height: none; margin-inline: auto; }
+      .hero h1 { max-width: 14ch; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 2.2rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav .nav-cta .btn { display: none; }
+      .nav-menu .nav-menu-cta { display: flex; justify-content: center; width: 100%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service--wide { flex-direction: column; align-items: flex-start; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .testi--featured { order: -1; }
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-ctas .btn { width: 100%; }
+    }
+
+    /* ============ REDUCED MOTION ============ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001s !important;
+      }
+      .poster { animation: none; transform: none; }
+      .btn-primary::before { animation: none; transform: none; opacity: 0; }
+      .particles span { display: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+      /* ===== Portfolio: cards com screenshot real ===== */
+    .pf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+      margin-top: 3rem;
+    }
+    .pf-card {
+      --accent: var(--brand);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: var(--r-card);
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), background 0.45s var(--ease);
+    }
+    .pf-card:hover { transform: translateY(-4px); border-color: var(--line-2); background: var(--bg-2); }
+    .pf-media {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-2);
+    }
+    .pf-media .pf-shot {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.001);
+      transition: transform 0.6s var(--ease), filter 0.4s var(--ease);
+    }
+    .pf-card:hover .pf-shot { transform: scale(1.03); filter: brightness(0.82) saturate(1.02); }
+    .pf-body { display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.2rem, 2.2vw, 1.6rem); flex: 1; }
+    .pf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pf-name { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.9rem); letter-spacing: 0.03em; color: var(--txt); }
+    .pf-tag {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-bright); border: 1px solid rgba(37, 99, 235, 0.4); background: var(--brand-soft);
+      border-radius: var(--r-chip); padding: 5px 10px;
+    }
+    .pf-desc { color: var(--txt-55); font-size: 0.94rem; line-height: 1.6; }
+    .pf-link {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+      font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.05em; color: var(--brand-bright);
+      transition: color 0.3s var(--ease);
+    }
+    .pf-link svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+    .pf-link:hover { color: var(--txt); }
+    .pf-link:hover svg { transform: translateX(4px); }
+
+    /* ===== Prova social em moldura de celular ===== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 3vw, 36px);
+      margin: clamp(2.5rem, 4vw, 3.5rem) auto 0;
+      max-width: 940px;
+    }
+    .social-phone { margin: 0; }
+    .social-phone__frame {
+      position: relative;
+      display: block;
+      border-radius: 38px;
+      padding: 12px;
+      background: #101010;
+      border: 1px solid var(--line);
+      box-shadow: 0 34px 70px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: floatPhone 7s var(--ease) infinite;
+      will-change: transform;
+    }
+    .social-phone:nth-child(2) .social-phone__frame { animation-delay: 0.9s; }
+    .social-phone:nth-child(3) .social-phone__frame { animation-delay: 1.8s; }
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .social-phone__notch {
+      position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+      width: 96px; height: 22px; border-radius: 50px; background: #1A1A1A;
+      border: 1px solid rgba(255, 255, 255, 0.06); z-index: 2; pointer-events: none;
+    }
+    .social-phone__screen {
+      display: block; width: 100%; aspect-ratio: 853 / 1844; object-fit: cover;
+      border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.06); background: var(--bg-2);
+    }
+
+    /* ===== Timeline: passo com imagem ao lado do texto ===== */
+    .tl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 2.5vw, 2rem); align-items: center; }
+    .timeline-item:nth-child(even) .tl-media { order: 2; }
+    .tl-media { border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--line); }
+    .tl-media img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+    @media (max-width: 900px) {
+      .tl-grid { grid-template-columns: 1fr; }
+      .timeline-item:nth-child(even) .tl-media { order: 0; }
+      .social-grid { gap: 16px; }
+    }
+    @media (max-width: 768px) {
+      .social-grid { grid-template-columns: 1fr; max-width: 320px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .social-phone__frame { animation: none !important; transform: none !important; }
+      .pf-card:hover .pf-shot { transform: none !important; filter: none !important; }
+      .pf-media .pf-shot { transition: none !important; }
+    }
+
+    /* efeitinho de texto: gradiente + glow sutil nos destaques */
+    .grad-text {
+      background: linear-gradient(92deg, var(--brand-bright) 0%, var(--brand) 55%, var(--brand-deep) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px var(--brand-glow));
+    }
+
+    /* ===== Revisão de responsividade mobile ===== */
+    @media (max-width: 768px) {
+      .poster { max-width: 340px; }
+      .faq-q { padding: 1.5rem 4px; }
+      .social-grid { max-width: min(340px, 88vw); }
+      .hero-copy { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .particles { display: none; }
+      .final-cta .ctas .btn { width: 100%; }
+      .footer-social a { width: 44px; height: 44px; }
+      .nav { padding: 0 12px 0 16px; }
+    }
+</style>
+</head>
+<body>
+
+  <!-- Barra de progresso de leitura -->
+  <div class="progress-bar" role="presentation"></div>
+
+  <!-- Navegação: pill flutuante com glass -->
+  <nav class="nav" id="nav" aria-label="Navegação principal">
+    <a href="#topo" class="nav-logo">ASGOS<span class="dot" aria-hidden="true"></span></a>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#processo">Processo</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#contato">Quero um orçamento</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="nav-menu" id="menu-mobile">
+    <a href="#servicos">Serviços</a>
+    <a href="#projetos">Projetos</a>
+      <a href="#depoimentos">Depoimentos</a>
+    <a href="#processo">Processo</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary nav-menu-cta" href="#contato">Quero um orçamento</a>
+  </div>
+
+  <main id="topo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="chip hero-eyebrow reveal"><span class="chip-dot"></span>AsgOS &middot; Sites profissionais</span>
+          <h1 class="reveal" style="--d:.08s">Sites que <span class="accent grad-text">vendem</span> por você</h1>
+          <p class="hero-sub reveal" style="--d:.16s">Sites rápidos, bonitos e prontos pra transformar visita em contato. Feitos sob medida pra salões, clínicas e negócios locais.</p>
+          <div class="hero-ctas reveal" style="--d:.24s">
+            <a class="btn btn-primary" href="#contato">Quero um orçamento</a>
+            <a class="btn btn-ghost" href="#processo">Como funciona</a>
+          </div>
+        </div>
+        <div class="poster reveal" style="--d:.3s" role="img" aria-label="Cartaz da AsgOS com a frase no ar">
+          <span class="chip">AsgOS &middot; No ar 24h</span>
+          <div class="poster-word">No<br>ar.</div>
+          <div class="poster-foot">
+            <p>Seu negócio a um toque de distância dos clientes</p>
+            <span class="poster-ok" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTATÍSTICAS + TECNOLOGIAS ============ -->
+    <section class="stats" aria-label="Números da AsgOS">
+      <div class="container">
+        <div class="stats-grid">
+          <!-- mock: números a ajustar com dados reais -->
+          <div class="stat reveal">
+            <div class="stat-num"><span data-count="40" data-decimals="0">0</span><span class="suffix">+</span></div>
+            <div class="stat-label">sites entregues</div>
+          </div>
+          <div class="stat reveal" style="--d:.08s">
+            <div class="stat-num"><span data-count="4.9" data-decimals="1">0</span></div>
+            <div class="stat-label">avaliação média dos clientes</div>
+          </div>
+          <div class="stat reveal" style="--d:.16s">
+            <div class="stat-num"><span data-count="2" data-decimals="0">0</span><span class="suffix">x</span></div>
+            <div class="stat-label">mais contatos em média</div>
+          </div>
+          <div class="stat reveal" style="--d:.24s">
+            <div class="stat-num"><span data-count="7" data-decimals="0">0</span></div>
+            <div class="stat-label">dias pra primeira versão</div>
+          </div>
+        </div>
+        <p class="logos-label reveal">Tecnologias que a gente usa em cada projeto</p>
+        <div class="logos reveal" style="--d:.1s">
+          <img src="https://cdn.simpleicons.org/html5/FFFFFF" alt="HTML5" loading="lazy" width="26" height="26">
+          <img src="https://cdn.simpleicons.org/javascript/FFFFFF" alt="JavaScript" loading="lazy" width="26" height="26">
+          <img src="https://cdn.simpleicons.org/typescript/FFFFFF" alt="TypeScript" loading="lazy" width="26" height="26">
+          <img src="https://cdn.simpleicons.org/react/FFFFFF" alt="React" loading="lazy" width="26" height="26">
+          <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" loading="lazy" width="26" height="26">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Serviços</span>
+          <h2>Do site essencial ao completo</h2>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal">
+            <span class="svc-chip">Site Essencial</span>
+            <h3>Pra aparecer bem</h3>
+            <p class="svc-desc">Uma página profissional que apresenta o teu negócio, serviços e contato. O suficiente pra ser encontrado e passar confiança.</p>
+            <ul>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Página única sob medida</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>WhatsApp integrado</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>SEO básico no Google</li>
+            </ul>
+            <!-- mock: valores a ajustar -->
+            <div class="svc-price"><strong>a partir de R$ 900</strong><span>entrega em 7 dias</span></div>
+          </article>
+
+          <article class="service service--featured reveal" style="--d:.1s">
+            <span class="svc-chip">Mais procurado &middot; Site Completo</span>
+            <h3>Pra crescer de verdade</h3>
+            <p class="svc-desc">Site completo com várias páginas, feito pra posicionar a marca, aparecer na busca local e converter visitante em agendamento.</p>
+            <ul>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Até 6 páginas</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Agendamento integrado</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>SEO local pro Google</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>3 meses de suporte</li>
+            </ul>
+            <!-- mock: valores a ajustar -->
+            <div class="svc-price"><strong>a partir de R$ 1.500</strong><span>entrega em 14 dias</span></div>
+          </article>
+
+          <article class="service service--wide reveal">
+            <span class="svc-chip">Redesign</span>
+            <h3>Modernizar o que já existe</h3>
+            <p class="svc-desc">Site feio, lento ou desatualizado saindo de cena. A gente troca o visual sem perder o que já funciona, incluindo o teu lugar no Google.</p>
+            <ul>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Análise do site atual</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Novo visual sob medida</li>
+              <li><span class="li-ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Zero perda de SEO</li>
+            </ul>
+            <div class="svc-price"><strong>a partir de R$ 1.200</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARAÇÃO ============ -->
+    <section class="compare" aria-label="Com e sem AsgOS">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>A diferença que um site faz</h2>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card compare--good reveal">
+            <div class="compare-head">
+              <h3>Com a AsgOS</h3>
+            </div>
+            <ul>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Site profissional e rápido</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Impecável no celular</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Encontrado na busca local</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Conteúdo que transmite confiança</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Suporte e manutenção com a gente</li>
+            </ul>
+          </div>
+          <div class="compare-card compare--bad reveal" style="--d:.1s">
+            <div class="compare-head">
+              <h3>Sem um site</h3>
+            </div>
+            <ul>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Presença amadora ou inexistente</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Lento e quebrado no celular</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Invisível pra quem busca no Google</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Cliente em dúvida sobre a tua seriedade</li>
+              <li><span class="li-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Você mesmo tendo que resolver tudo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFÓLIO ============ -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Portfólio</span>
+          <h2>Projetos <span class="grad-text">recentes</span></h2>
+        </div>
+        <div class="pf-grid">
+          <article class="pf-card reveal" style="--accent: #2563EB;">
+            <a class="pf-media" href="https://ns-estetica-self.vercel.app/" target="_blank" rel="noopener">
+              <img src="../identidade/nsestetica.png" alt="Prévia do site NS Estética" loading="lazy" class="pf-shot">
+            </a>
+            <div class="pf-body">
+              <div class="pf-head">
+                <h3 class="pf-name">NS Estética</h3>
+                <span class="pf-tag">Estética</span>
+              </div>
+              <p class="pf-desc">Site moderno e acolhedor pra clínica de estética, com agendamento em destaque e WhatsApp a um toque. Feito pra transmitir confiança e atrair novos pacientes.</p>
+              <a class="pf-link" href="https://ns-estetica-self.vercel.app/" target="_blank" rel="noopener">VER PROJETO <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="pf-card reveal" style="--accent: #2563EB; --d:.1s">
+            <a class="pf-media" href="https://preview-formigueiro.netlify.app/" target="_blank" rel="noopener">
+              <img src="../identidade/formigueiro.png" alt="Prévia do site Formigueiro" loading="lazy" class="pf-shot">
+            </a>
+            <div class="pf-body">
+              <div class="pf-head">
+                <h3 class="pf-name">Formigueiro</h3>
+                <span class="pf-tag">Negócio local</span>
+              </div>
+              <p class="pf-desc">Presença profissional pra um negócio local de verdade. Site rápido, impecável no celular e preparado pra aparecer na busca do Google.</p>
+              <a class="pf-link" href="https://preview-formigueiro.netlify.app/" target="_blank" rel="noopener">VER PROJETO <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============ -->
+        <section id="depoimentos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Prova social</span>
+          <h2>Quem já confiou <span class="grad-text">na AsgOS</span></h2>
+        </div>
+        <div class="social-grid">
+          <figure class="social-phone reveal" style="--d:0.00s">
+            <div class="social-phone__frame">
+              <span class="social-phone__notch" aria-hidden="true"></span>
+              <img src="../identidade/Social.png" alt="Prova social AsgOS" loading="lazy" class="social-phone__screen">
+            </div>
+          </figure>
+          <figure class="social-phone reveal" style="--d:0.12s">
+            <div class="social-phone__frame">
+              <span class="social-phone__notch" aria-hidden="true"></span>
+              <img src="../identidade/Social2.png" alt="Prova social AsgOS" loading="lazy" class="social-phone__screen">
+            </div>
+          </figure>
+          <figure class="social-phone reveal" style="--d:0.24s">
+            <div class="social-phone__frame">
+              <span class="social-phone__notch" aria-hidden="true"></span>
+              <img src="../identidade/Social3.jpg" alt="Prova social AsgOS" loading="lazy" class="social-phone__screen">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESSO ============ -->
+    <section id="processo" class="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Do primeiro contato ao lançamento</h2>
+          <p>Um processo claro, sem surpresa. Você acompanha cada etapa e sabe o que vem antes e depois.</p>
+        </div>
+                <ol class="timeline">
+          <li class="timeline-item reveal" style="--d:0.00s">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-grid">
+            <div class="tl-media"><img src="../identidade/1.png" alt="Descoberta" loading="lazy"></div>
+            <div class="tl-card">
+              <h3>Descoberta</h3>
+              <p>Começamos conhecendo o seu negócio a fundo: o que você faz, para quem atende e o que quer alcançar com o site. É uma conversa leve e objetiva, que define o rumo certo desde o início.</p>
+            </div>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:0.07s">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-grid">
+            <div class="tl-card">
+              <h3>Planejamento estratégico</h3>
+              <p>Analisamos o seu público, estudamos a concorrência e mapeamos a estrutura ideal do site. Definimos quais páginas e seções cada visitante vai encontrar, pensando sempre em conversão.</p>
+            </div>
+            <div class="tl-media"><img src="../identidade/2.png" alt="Planejamento estratégico" loading="lazy"></div>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:0.14s">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-grid">
+            <div class="tl-media"><img src="../identidade/3.png" alt="Estratégia de comunicação" loading="lazy"></div>
+            <div class="tl-card">
+              <h3>Estratégia de comunicação</h3>
+              <p>Definimos a mensagem certa pra cada tela: o tom de voz, os textos e os chamados pra ação que levam o visitante a agendar, chamar ou comprar. Sem enrolação, só o que convence.</p>
+            </div>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:0.21s">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-grid">
+            <div class="tl-card">
+              <h3>Design e desenvolvimento</h3>
+              <p>Aqui o site ganha forma: visual sob medida pra sua marca, impecável no celular e rápido de carregar. Você acompanha tudo em um link de demonstração.</p>
+            </div>
+            <div class="tl-media"><img src="../identidade/4.png" alt="Design e desenvolvimento" loading="lazy"></div>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:0.28s">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-grid">
+            <div class="tl-media"><img src="../identidade/5.png" alt="Revisão e ajustes" loading="lazy"></div>
+            <div class="tl-card">
+              <h3>Revisão e ajustes</h3>
+              <p>Você testa o site de verdade, do seu jeito, e aponta o que quer ajustar. A gente refina até cada detalhe ficar do seu agrado, antes de ir ao ar.</p>
+            </div>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:0.35s">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-grid">
+            <div class="tl-card">
+              <h3>Publicação e suporte</h3>
+              <p>O site entra no ar, registrado no Google, e você conta com suporte pra manutenção e ajustes futuros. A gente não some depois de entregar.</p>
+            </div>
+            <div class="tl-media"><img src="../identidade/6.png" alt="Publicação e suporte" loading="lazy"></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Quanto custa um site?
+              <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-a"><p>Os sites essenciais saem a partir de R$ 900. O valor final depende do tamanho, das páginas e das integrações que o teu negócio precisa. Na proposta fica tudo por escrito, sem custo escondido.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Em quanto tempo fica pronto?
+              <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-a"><p>A primeira versão de um site essencial sai em cerca de 7 dias. Um site completo leva por volta de 14. Você acompanha cada etapa por um link de demonstração.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Preciso saber programar?
+              <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-a"><p>Não. Você só precisa me contar sobre o teu negócio e enviar as fotos e informações. Todo o resto, do visual à publicação, fica com a gente.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              O site funciona no celular?
+              <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-a"><p>Sim, e essa é a parte mais importante. A maioria dos teus clientes vai acessar pelo celular, então todo site sai perfeito em qualquer tamanho de tela.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              O que acontece depois que o site vai ao ar?
+              <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-a"><p>O site fica registrado no Google, e você conta com suporte pra ajustes e manutenção. Se preferir, dá pra atualizar textos e fotos sozinho, de forma simples.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Posso atualizar os textos eu mesmo?
+              <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-a"><p>Depende do plano. No site essencial, as mudanças passam pela gente, o que costuma ser rápido. Nos planos maiores existe a opção de você editar sozinho, sem depender de ninguém.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final-cta" id="contato">
+      <div class="container inner">
+        <h2 class="reveal">Transforma visita em cliente</h2>
+        <p class="reveal" style="--d:.1s">Fala com a gente hoje e recebe uma proposta pro teu site, sem compromisso. A resposta vem no mesmo dia.</p>
+        <div class="ctas reveal" style="--d:.2s">
+          
+          <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5531975106361&text=Vim%20pelo%20site%20e%20quero%20saber%20mais" target="_blank" rel="noopener">Quero um orçamento</a>
+          <a class="btn btn-ghost" href="mailto:contato@asgos.com.br">Prefiro por email</a>
+        </div>
+        <p class="whats-note reveal" style="--d:.28s">ou escreva pra <a href="mailto:contato@asgos.com.br" style="color:var(--txt-72);border-bottom:1px solid var(--line-2)">contato@asgos.com.br</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#topo" class="nav-logo">ASGOS<span class="dot" aria-hidden="true"></span></a>
+          <p>Sites profissionais para negócios que se levam a sério.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+      <a href="#depoimentos">Depoimentos</a>
+          <a href="#processo">Processo</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <a href="https://api.whatsapp.com/send?phone=5531975106361&text=Vim%20pelo%20site%20e%20quero%20saber%20mais" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:contato@asgos.com.br">contato@asgos.com.br</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AsgOS. Todos os direitos reservados.</p>
+        <div class="footer-social">
+          
+          <a href="https://www.instagram.com/agenciasgos/" target="_blank" rel="noopener" aria-label="Instagram da AsgOS"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" loading="lazy" width="16" height="16"></a>
+          <a href="#" aria-label="LinkedIn da AsgOS"><img src="https://cdn.simpleicons.org/linkedin/FFFFFF" alt="" loading="lazy" width="16" height="16"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- Reveal on scroll ---------- */
+      var revealEls = document.querySelectorAll(".reveal");
+      if (prefersReduced) {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var revealIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+        revealEls.forEach(function (el) { revealIO.observe(el); });
+      }
+
+      /* ---------- Contadores animados ---------- */
+      var counters = document.querySelectorAll("[data-count]");
+      function animateCount(el) {
+        var target = parseFloat(el.getAttribute("data-count"));
+        var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+        var duration = 1600;
+        var start = null;
+        function step(now) {
+          if (start === null) start = now;
+          var p = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = (target * eased).toFixed(decimals).replace(".", ",");
+          if (p < 1) { requestAnimationFrame(step); }
+        }
+        requestAnimationFrame(step);
+      }
+      if (prefersReduced) {
+        counters.forEach(function (el) { el.textContent = el.getAttribute("data-count").replace(".", ","); });
+      } else {
+        var countIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              countIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(function (el) { countIO.observe(el); });
+      }
+
+      /* ---------- Timeline: nós acendem e linha preenche ---------- */
+      var timeline = document.querySelector(".timeline");
+      var tlNodes = timeline ? timeline.querySelectorAll(".timeline-item") : [];
+      var tlLit = 0;
+      function updateFill() {
+        if (timeline) {
+          var pct = (tlLit / tlNodes.length) * 100;
+          timeline.style.setProperty("--fill", pct + "%");
+        }
+      }
+      if (timeline && tlNodes.length) {
+        if (prefersReduced) {
+          tlNodes.forEach(function (n) { n.classList.add("lit"); });
+          tlLit = tlNodes.length;
+          updateFill();
+        } else {
+          var tlIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("lit");
+                tlLit = Math.min(tlLit + 1, tlNodes.length);
+                updateFill();
+                tlIO.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.4 });
+          tlNodes.forEach(function (n) { tlIO.observe(n); });
+        }
+      }
+
+      /* ---------- Nav scrolled + barra de progresso ---------- */
+      var nav = document.getElementById("nav");
+      var progressBar = document.querySelector(".progress-bar");
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var y = window.scrollY;
+          if (nav) { nav.classList.toggle("scrolled", y > 24); }
+          if (progressBar) {
+            var h = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = h > 0 ? (y / h) * 100 : 0;
+            progressBar.style.width = pct + "%";
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Menu mobile ---------- */
+      var navToggle = document.querySelector(".nav-toggle");
+      var navMenu = document.getElementById("menu-mobile");
+      if (navToggle && navMenu) {
+        navToggle.addEventListener("click", function () {
+          var open = navMenu.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        navMenu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            navMenu.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      /* ---------- FAQ ---------- */
+      document.querySelectorAll(".faq-item").forEach(function (item) {
+        var btn = item.querySelector(".faq-q");
+        var panel = item.querySelector(".faq-a");
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(function (other) {
+            other.classList.remove("open");
+            other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+            var op = other.querySelector(".faq-a");
+            op.style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            panel.style.maxHeight = panel.scrollHeight + "px";
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* ---------- Rolagem suave para âncoras ---------- */
+      var navOffset = 88;
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var id = a.getAttribute("href");
+          if (id.length < 2) return;
+          var target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          var y = target.getBoundingClientRect().top + window.scrollY - navOffset;
+          if (prefersReduced) {
+            window.scrollTo(0, y);
+          } else {
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
